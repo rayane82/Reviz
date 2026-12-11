@@ -1,0 +1,6 @@
+{
+  "name": "Reviz",
+  "description": "Service d'accompagnement académique et de création de packs de révision (résumés PDF, cartes mentales, audios MP3) et présentations sur mesure pour étudiants universitaires.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

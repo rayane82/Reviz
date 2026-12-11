@@ -1,0 +1,2686 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reviz — Packs de révision chapitre par chapitre &amp; présentations sur mesure</title>
+    <meta
+      name="description"
+      content="Service d'accompagnement académique et de création de packs de révision (résumés PDF, cartes mentales, audios MP3) et présentations sur mesure pour étudiants universitaires."
+    />
+    <meta property="og:title" content="Reviz — Packs de révision &amp; présentations sur mesure" />
+    <meta
+      property="og:description"
+      content="Service d'accompagnement académique et de création de packs de révision (résumés PDF, cartes mentales, audios MP3) et présentations sur mesure pour étudiants universitaires."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* =======================================================================
+         DESIGN SYSTEM REVIZ — Éditorial, sobre, haute lisibilité
+         ======================================================================= */
+      :root {
+        --bg-canvas: #f8f6f2;
+        --bg-surface: #ffffff;
+        --bg-subtle: #efece5;
+        --border-hairline: #e2ded4;
+        --border-strong: #c8c2b4;
+
+        --text-main: #0f213b;
+        --text-body: #1c2d45;
+        --text-muted: #4b5a6e;
+
+        --brand-blue: #0f213b;
+        --brand-blue-hover: #19345c;
+        --brand-blue-tint: #eaeff5;
+
+        --accent: #b54b1e;
+        --accent-hover: #943c16;
+        --accent-soft: #fde8dd;
+        --accent-tint: #fdf5f0;
+        --accent-border: #d97745;
+
+        --error: #b91c1c;
+        --error-bg: #fef2f2;
+        --success: #166534;
+        --success-bg: #f0fdf4;
+        --success-border: #bbf7d0;
+
+        --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+        --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+        --container-max: 1160px;
+        --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--bg-canvas);
+        color: var(--text-main);
+        font-family: var(--font-sans);
+        font-size: 17px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font-family: inherit;
+        font-size: inherit;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--brand-blue);
+        outline-offset: 2px;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .container {
+        width: 100%;
+        max-width: var(--container-max);
+        margin-inline: auto;
+        padding-inline: 24px;
+      }
+
+      @media (max-width: 640px) {
+        .container {
+          padding-inline: 18px;
+        }
+      }
+
+      /* =======================================================================
+         HEADER — Contrat 3 zones (Logo | 4 liens | 1 action)
+         ======================================================================= */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background-color: #f8f6f2;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        height: 76px;
+      }
+
+      .brand-wordmark {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-display);
+        font-size: 1.6rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--brand-blue);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .brand-logo-frame {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 126px;
+        height: 62px;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+
+      .brand-logo-img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        transform: scale(1.65);
+        transform-origin: center 51%;
+        display: block;
+      }
+
+      .brand-wordmark-text {
+        position: relative;
+        display: inline-block;
+      }
+
+      .brand-dot {
+        color: var(--accent);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+
+      .nav-link {
+        font-size: 0.96rem;
+        font-weight: 500;
+        color: var(--text-body);
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding-block: 6px;
+        border-bottom: 2px solid transparent;
+        transition: color var(--transition), border-color var(--transition);
+      }
+
+      .nav-link:hover {
+        color: var(--brand-blue);
+        border-bottom-color: var(--accent);
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 22px;
+        border-radius: var(--radius-sm);
+        font-size: 0.98rem;
+        font-weight: 600;
+        line-height: 1.2;
+        cursor: pointer;
+        border: 1px solid transparent;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .btn-primary {
+        background-color: var(--accent);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover {
+        background-color: var(--accent-hover);
+      }
+
+      .btn-secondary {
+        background-color: var(--bg-surface);
+        color: var(--brand-blue);
+        border-color: var(--border-strong);
+      }
+
+      .btn-secondary:hover {
+        background-color: var(--brand-blue-tint);
+        border-color: var(--brand-blue);
+      }
+
+      .btn-navy {
+        background-color: var(--brand-blue);
+        color: #ffffff;
+      }
+
+      .btn-navy:hover {
+        background-color: var(--brand-blue-hover);
+      }
+
+      .btn-sm {
+        min-height: 40px;
+        padding: 8px 18px;
+        font-size: 0.94rem;
+      }
+
+      .btn-lg {
+        min-height: 52px;
+        padding: 13px 28px;
+        font-size: 1.03rem;
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-hairline);
+        background-color: var(--bg-surface);
+        color: var(--brand-blue);
+        cursor: pointer;
+      }
+
+      .mobile-drawer {
+        display: none;
+        border-top: 1px solid var(--border-hairline);
+        background-color: var(--bg-canvas);
+        padding: 14px 24px 20px;
+      }
+
+      .mobile-drawer.is-open {
+        display: block;
+      }
+
+      .mobile-drawer-links {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .mobile-drawer-link {
+        display: block;
+        padding: 10px 4px;
+        font-weight: 500;
+        color: var(--text-main);
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      @media (max-width: 900px) {
+        .nav-links {
+          display: none;
+        }
+        .header-cta-desktop {
+          display: none;
+        }
+        .mobile-menu-btn {
+          display: inline-flex;
+        }
+      }
+
+      /* =======================================================================
+         HERO SECTION
+         ======================================================================= */
+      .hero {
+        padding: 56px 0 64px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 48px;
+        align-items: stretch;
+      }
+
+      @media (max-width: 960px) {
+        .hero {
+          padding: 36px 0 48px;
+        }
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+      }
+
+      .hero-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .hero-kicker {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--brand-blue);
+        margin-bottom: 16px;
+      }
+
+      .hero-kicker .sep {
+        color: var(--accent);
+      }
+
+      .hero-title {
+        margin: 0 0 20px;
+        font-family: var(--font-display);
+        font-size: clamp(2.15rem, 3.8vw, 3.25rem);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        color: var(--brand-blue);
+        text-wrap: balance;
+      }
+
+      .hero-subtitle {
+        margin: 0 0 28px;
+        font-size: 1.08rem;
+        line-height: 1.7;
+        color: var(--text-body);
+        max-width: 60ch;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+
+      .hero-reassurance {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.94rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        padding-top: 18px;
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      .hero-reassurance .dot-sep {
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      /* Hero visual card */
+      .hero-card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .hero-brand-frame {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #f8f6f2;
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+        padding: 12px;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+      }
+
+      .hero-brand-img {
+        width: 100%;
+        height: 100%;
+        max-height: 290px;
+        object-fit: contain;
+        transform: scale(1.22);
+        display: block;
+      }
+
+      .hero-brand-fallback {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        color: var(--brand-blue);
+        text-align: center;
+      }
+
+      .hero-pack-preview-title {
+        margin: 0 0 12px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--brand-blue);
+      }
+
+      .hero-pack-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .hero-pack-item {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border-hairline);
+        font-size: 0.95rem;
+      }
+
+      .hero-pack-item:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+
+      .hero-pack-item strong {
+        color: var(--text-main);
+        font-weight: 600;
+      }
+
+      .hero-pack-item span {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        white-space: nowrap;
+      }
+
+      /* =======================================================================
+         SECTION COMMONS
+         ======================================================================= */
+      .section {
+        padding: 68px 0;
+      }
+
+      .section-alt {
+        background-color: var(--bg-subtle);
+        border-top: 1px solid var(--border-hairline);
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .section-header {
+        max-width: 720px;
+        margin-bottom: 40px;
+      }
+
+      .section-title {
+        margin: 0 0 12px;
+        font-family: var(--font-display);
+        font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--brand-blue);
+        text-wrap: balance;
+      }
+
+      .section-lead {
+        margin: 0;
+        font-size: 1.05rem;
+        color: var(--text-muted);
+        line-height: 1.65;
+      }
+
+      /* =======================================================================
+         SERVICES, TARIFS & DELAIS
+         ======================================================================= */
+      .featured-service-card {
+        background-color: var(--bg-surface);
+        border: 1.5px solid var(--accent);
+        border-radius: var(--radius-lg);
+        padding: 32px;
+        margin-bottom: 24px;
+        display: grid;
+        grid-template-columns: 1.45fr 0.85fr;
+        gap: 32px;
+        align-items: center;
+      }
+
+      @media (max-width: 880px) {
+        .featured-service-card {
+          grid-template-columns: 1fr;
+          padding: 24px;
+          gap: 24px;
+        }
+      }
+
+      .badge-accent {
+        display: inline-block;
+        background-color: var(--accent);
+        color: #ffffff;
+        font-size: 0.84rem;
+        font-weight: 700;
+        padding: 5px 12px;
+        border-radius: 6px;
+        margin-bottom: 14px;
+        letter-spacing: 0.01em;
+      }
+
+      .service-title {
+        margin: 0 0 12px;
+        font-family: var(--font-display);
+        font-size: 1.45rem;
+        font-weight: 700;
+        line-height: 1.25;
+        color: var(--brand-blue);
+      }
+
+      .featured-service-card .service-title {
+        font-size: 1.7rem;
+      }
+
+      .service-desc {
+        margin: 0 0 18px;
+        color: var(--text-body);
+        line-height: 1.65;
+      }
+
+      .service-bullets {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .service-bullets li {
+        position: relative;
+        padding-left: 20px;
+        color: var(--text-body);
+        font-size: 0.98rem;
+      }
+
+      .service-bullets li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 10px;
+        width: 8px;
+        height: 2px;
+        background-color: var(--accent);
+      }
+
+      .featured-pricing-box {
+        background-color: var(--bg-canvas);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .price-display {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .price-amount {
+        font-size: 2.1rem;
+        font-weight: 700;
+        color: var(--accent);
+        line-height: 1.1;
+      }
+
+      .price-unit {
+        font-size: 0.96rem;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .semester-note {
+        padding: 10px 14px;
+        background-color: var(--accent-tint);
+        border: 1px solid #fde68a;
+        border-radius: var(--radius-sm);
+        font-size: 0.94rem;
+        font-weight: 600;
+        color: var(--text-main);
+      }
+
+      .delivery-meta {
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--brand-blue);
+      }
+
+      .delivery-sub {
+        display: block;
+        font-weight: 400;
+        color: var(--text-muted);
+        font-size: 0.88rem;
+        margin-top: 2px;
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+
+      @media (max-width: 960px) {
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .service-card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 22px;
+      }
+
+      .service-card-top {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .service-kicker {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 8px;
+      }
+
+      .service-card-footer {
+        padding-top: 18px;
+        border-top: 1px solid var(--border-hairline);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .service-card .price-amount {
+        font-size: 1.65rem;
+        color: var(--brand-blue);
+      }
+
+      /* =======================================================================
+         COMMENT CA MARCHE (3 ETAPES)
+         ======================================================================= */
+      .how-it-works {
+        margin-top: 36px;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        padding: 32px;
+      }
+
+      .how-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .how-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        color: var(--brand-blue);
+      }
+
+      .how-wa-direct {
+        font-size: 0.96rem;
+        font-weight: 600;
+        color: var(--brand-blue);
+      }
+
+      .how-wa-direct a {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+      }
+
+      @media (max-width: 820px) {
+        .steps-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        .how-it-works {
+          padding: 24px;
+        }
+      }
+
+      .step-num {
+        display: inline-block;
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 8px;
+      }
+
+      .step-title {
+        margin: 0 0 8px;
+        font-size: 1.06rem;
+        font-weight: 700;
+        color: var(--brand-blue);
+      }
+
+      .step-desc {
+        margin: 0;
+        font-size: 0.96rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      /* =======================================================================
+         FORMULAIRE DE COMMANDE INTERACTIF
+         ======================================================================= */
+      .order-layout {
+        display: grid;
+        grid-template-columns: 1.3fr 0.85fr;
+        gap: 32px;
+        align-items: start;
+      }
+
+      @media (max-width: 960px) {
+        .order-layout {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .order-form-card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        padding: 32px;
+      }
+
+      @media (max-width: 640px) {
+        .order-form-card {
+          padding: 22px;
+        }
+      }
+
+      .form-group {
+        margin-bottom: 22px;
+      }
+
+      .form-row-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+
+      @media (max-width: 640px) {
+        .form-row-2 {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+      }
+
+      .form-label {
+        display: block;
+        font-size: 0.96rem;
+        font-weight: 600;
+        color: var(--text-main);
+        margin-bottom: 8px;
+      }
+
+      .required-mark {
+        color: var(--accent);
+        margin-left: 3px;
+      }
+
+      .optional-mark {
+        font-weight: 400;
+        color: var(--text-muted);
+        font-size: 0.88rem;
+      }
+
+      .form-control {
+        width: 100%;
+        min-height: 46px;
+        padding: 11px 14px;
+        background-color: var(--bg-surface);
+        color: var(--text-main);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        line-height: 1.45;
+        transition: border-color var(--transition), box-shadow var(--transition);
+      }
+
+      .form-control:focus {
+        outline: none;
+        border-color: var(--brand-blue);
+        box-shadow: 0 0 0 3px rgba(18, 43, 73, 0.12);
+      }
+
+      .form-control.is-invalid {
+        border-color: var(--error);
+        background-color: var(--error-bg);
+      }
+
+      textarea.form-control {
+        min-height: 104px;
+        resize: vertical;
+      }
+
+      .form-help {
+        margin-top: 6px;
+        font-size: 0.88rem;
+        color: var(--text-muted);
+      }
+
+      .form-error {
+        margin-top: 6px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--error);
+        display: none;
+      }
+
+      .form-error.is-visible {
+        display: block;
+      }
+
+      /* Service selector cards inside form */
+      .service-selector-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      @media (max-width: 600px) {
+        .service-selector-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .service-choice-btn {
+        text-align: left;
+        padding: 12px 14px;
+        background-color: var(--bg-canvas);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        transition: border-color var(--transition), background-color var(--transition);
+      }
+
+      .service-choice-btn:hover {
+        border-color: var(--brand-blue);
+      }
+
+      .service-choice-btn[aria-checked="true"] {
+        background-color: var(--brand-blue-tint);
+        border-color: var(--brand-blue);
+        box-shadow: inset 0 0 0 1px var(--brand-blue);
+      }
+
+      .service-choice-name {
+        font-size: 0.94rem;
+        font-weight: 700;
+        color: var(--brand-blue);
+      }
+
+      .service-choice-price {
+        font-size: 0.86rem;
+        color: var(--text-muted);
+      }
+
+      /* Dynamic sub-panel */
+      .dynamic-panel {
+        background-color: var(--bg-canvas);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+        padding: 18px 20px;
+        margin-bottom: 22px;
+      }
+
+      .dynamic-panel-title {
+        margin: 0 0 12px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--brand-blue);
+      }
+
+      .stepper {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        background-color: var(--bg-surface);
+        overflow: hidden;
+      }
+
+      .stepper-btn {
+        width: 44px;
+        height: 44px;
+        border: none;
+        background: transparent;
+        color: var(--brand-blue);
+        font-size: 1.2rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color var(--transition);
+      }
+
+      .stepper-btn:hover:not(:disabled) {
+        background-color: var(--brand-blue-tint);
+      }
+
+      .stepper-btn:disabled {
+        color: #9ca3af;
+        cursor: not-allowed;
+      }
+
+      .stepper-input {
+        width: 72px;
+        height: 44px;
+        border: none;
+        border-left: 1px solid var(--border-hairline);
+        border-right: 1px solid var(--border-hairline);
+        text-align: center;
+        font-weight: 700;
+        color: var(--text-main);
+        background: var(--bg-surface);
+      }
+
+      .stepper-input:focus {
+        outline: none;
+        background-color: var(--brand-blue-tint);
+      }
+
+      /* Sticky summary card */
+      .summary-card {
+        position: sticky;
+        top: 90px;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        padding: 28px;
+      }
+
+      .summary-heading {
+        margin: 0 0 18px;
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        color: var(--brand-blue);
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+
+      .summary-list {
+        margin: 0 0 20px;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .summary-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        font-size: 0.95rem;
+      }
+
+      .summary-row-label {
+        color: var(--text-muted);
+      }
+
+      .summary-row-val {
+        font-weight: 600;
+        color: var(--text-main);
+        text-align: right;
+      }
+
+      .summary-detail-box {
+        padding: 12px 14px;
+        background-color: var(--bg-canvas);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-sm);
+        font-size: 0.92rem;
+        color: var(--text-body);
+        line-height: 1.55;
+        margin-bottom: 20px;
+      }
+
+      .summary-total-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        padding: 16px 0;
+        border-top: 1px solid var(--border-hairline);
+        border-bottom: 1px solid var(--border-hairline);
+        margin-bottom: 16px;
+      }
+
+      .summary-total-label {
+        font-weight: 700;
+        color: var(--brand-blue);
+        font-size: 1.05rem;
+      }
+
+      .summary-total-price {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--accent);
+        line-height: 1;
+      }
+
+      .summary-reassurance {
+        margin: 0 0 20px;
+        font-size: 0.89rem;
+        color: var(--text-muted);
+        line-height: 1.55;
+      }
+
+      .btn-full {
+        width: 100%;
+      }
+
+      /* Confirmation banner */
+      .confirmation-box {
+        display: none;
+        margin-top: 22px;
+        padding: 20px;
+        background-color: var(--success-bg);
+        border: 1px solid var(--success-border);
+        border-radius: var(--radius-md);
+        color: var(--text-main);
+      }
+
+      .confirmation-box.is-visible {
+        display: block;
+      }
+
+      .confirmation-title {
+        margin: 0 0 8px;
+        font-size: 1.04rem;
+        font-weight: 700;
+        color: var(--success);
+      }
+
+      .confirmation-text {
+        margin: 0 0 14px;
+        font-size: 0.93rem;
+        color: var(--text-body);
+      }
+
+      .confirmation-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      /* =======================================================================
+         FAQ & CONTACT RAPIDE
+         ======================================================================= */
+      .faq-contact-grid {
+        display: grid;
+        grid-template-columns: 1.35fr 0.85fr;
+        gap: 32px;
+        align-items: start;
+      }
+
+      @media (max-width: 900px) {
+        .faq-contact-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .faq-item {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+      }
+
+      .faq-trigger {
+        width: 100%;
+        padding: 18px 22px;
+        background: transparent;
+        border: none;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        cursor: pointer;
+        font-size: 1.02rem;
+        font-weight: 700;
+        color: var(--brand-blue);
+      }
+
+      .faq-trigger:hover {
+        background-color: var(--bg-canvas);
+      }
+
+      .faq-icon {
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        font-weight: 500;
+        color: var(--accent);
+      }
+
+      .faq-panel {
+        display: none;
+        padding: 0 22px 20px;
+        color: var(--text-body);
+        font-size: 0.97rem;
+        line-height: 1.65;
+        border-top: 1px solid var(--border-hairline);
+      }
+
+      .faq-panel p {
+        margin: 14px 0 0;
+      }
+
+      .faq-item.is-open .faq-panel {
+        display: block;
+      }
+
+      .contact-card {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        padding: 28px;
+      }
+
+      .contact-card-title {
+        margin: 0 0 10px;
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        color: var(--brand-blue);
+      }
+
+      .contact-card-desc {
+        margin: 0 0 20px;
+        font-size: 0.96rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      .contact-info-list {
+        margin: 0 0 22px;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .contact-info-item {
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border-hairline);
+        font-size: 0.95rem;
+      }
+
+      .contact-info-item:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+
+      .contact-info-label {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 2px;
+      }
+
+      .contact-info-value {
+        font-weight: 700;
+        color: var(--brand-blue);
+      }
+
+      /* =======================================================================
+         FOOTER
+         ======================================================================= */
+      .site-footer {
+        border-top: 1px solid var(--border-hairline);
+        background-color: var(--bg-canvas);
+        padding: 36px 0;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 22px;
+        font-size: 0.94rem;
+        color: var(--text-muted);
+      }
+
+      .footer-links a:hover {
+        color: var(--brand-blue);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .footer-copy {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+      }
+
+      .is-hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body id="top">
+    <!-- =====================================================================
+         EN-TÊTE (Header 3 zones)
+         ===================================================================== -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-wordmark" aria-label="Accueil Reviz">
+          <span class="brand-logo-frame">
+            <img
+              src="https://i.postimg.cc/j2z0MQwg/Gemini-Generated-Image-np66x2np66x2np66.jpg"
+              alt="Reviz"
+              class="brand-logo-img"
+              referrerpolicy="no-referrer"
+              onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='/assets/aistudio/Gemini_Generated_Image_np66x2np66x2np66_025f3888.jpeg';}else{this.style.display='none';document.getElementById('headerLogoFallback').style.display='inline-block';}"
+            />
+          </span>
+          <span id="headerLogoFallback" class="brand-wordmark-text" style="display: none;">Reviz<span class="brand-dot">.</span></span>
+        </a>
+
+        <nav class="nav-links" aria-label="Navigation principale">
+          <a href="#services" class="nav-link">Services &amp; Tarifs</a>
+          <a href="#fonctionnement" class="nav-link">Fonctionnement</a>
+          <a href="#commander" class="nav-link">Commander</a>
+          <a href="#faq" class="nav-link">FAQ &amp; Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#commander" class="btn btn-primary btn-sm header-cta-desktop">Commander</a>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuToggle"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+            aria-label="Ouvrir le menu"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobileDrawer" class="mobile-drawer" aria-label="Menu mobile">
+        <div class="mobile-drawer-links">
+          <a href="#services" class="mobile-drawer-link">Services &amp; Tarifs</a>
+          <a href="#fonctionnement" class="mobile-drawer-link">Fonctionnement</a>
+          <a href="#commander" class="mobile-drawer-link">Commander</a>
+          <a href="#faq" class="mobile-drawer-link">FAQ &amp; Contact</a>
+          <a href="#commander" class="btn btn-primary btn-full" style="margin-top: 10px;">Passer commande</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ===================================================================
+           SECTION HÉRO
+           =================================================================== -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="hero-kicker">
+              <span>Accompagnement universitaire</span>
+              <span class="sep" aria-hidden="true">&middot;</span>
+              <span>Licence &amp; reprise d'études</span>
+              <span class="sep" aria-hidden="true">&middot;</span>
+              <span>Sur mesure</span>
+            </div>
+
+            <h1 class="hero-title">
+              Vos modules découpés chapitre par chapitre, prêts à réviser.
+            </h1>
+
+            <p class="hero-subtitle">
+              Avec Reviz, gagnez un temps précieux pour vos partiels et exposés :
+              résumés de cours soignés, cartes mentales et audios de révision pour
+              chaque chapitre, ainsi que vos présentations sur mesure.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#commander" class="btn btn-primary btn-lg">Commander mon pack</a>
+              <a href="#services" class="btn btn-secondary btn-lg">Voir les tarifs</a>
+            </div>
+
+            <div class="hero-reassurance">
+              <span>Livraison rapide 12 h – 48 h</span>
+              <span class="dot-sep" aria-hidden="true">&middot;</span>
+              <span>PDF haute qualité &amp; MP3</span>
+              <span class="dot-sep" aria-hidden="true">&middot;</span>
+              <span>Préparé chapitre par chapitre</span>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="Aperçu d'un pack chapitre Reviz">
+            <div class="hero-brand-frame">
+              <img
+                src="https://i.postimg.cc/j2z0MQwg/Gemini-Generated-Image-np66x2np66x2np66.jpg"
+                alt="Logo officiel de la marque Reviz : livre ouvert et typographie éditoriale"
+                class="hero-brand-img"
+                referrerpolicy="no-referrer"
+                onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='/assets/aistudio/Gemini_Generated_Image_np66x2np66x2np66_025f3888.jpeg';}else{this.style.display='none';document.getElementById('heroLogoFallback').style.display='flex';}"
+              />
+              <div id="heroLogoFallback" class="hero-brand-fallback">
+                <span style="font-family: var(--font-display); font-size: 2.2rem; font-weight: 700;">Reviz<span class="brand-dot">.</span></span>
+                <span style="font-size: 0.92rem; color: var(--text-muted);">Préparation académique sur mesure</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="hero-pack-preview-title">Contenu inclus pour chaque chapitre du module</p>
+              <ul class="hero-pack-list">
+                <li class="hero-pack-item">
+                  <strong>01. Résumé de cours structuré</strong>
+                  <span>Format PDF</span>
+                </li>
+                <li class="hero-pack-item">
+                  <strong>02. Carte mentale visuelle</strong>
+                  <span>PDF haute définition</span>
+                </li>
+                <li class="hero-pack-item">
+                  <strong>03. Résumé audio clair</strong>
+                  <span>Fichier MP3</span>
+                </li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION SERVICES, TARIFS & DÉLAIS
+           =================================================================== -->
+      <section id="services" class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Services, tarifs &amp; délais</h2>
+            <p class="section-lead">
+              Des formules pensées pour aller à l'essentiel sans perdre la précision
+              de votre cours universitaire. Chaque support est relu et mis en page avec soin.
+            </p>
+          </div>
+
+          <!-- Carte 1 : Offre Phare -->
+          <article class="featured-service-card" aria-labelledby="service-pack-title">
+            <div>
+              <span class="badge-accent">Spécial Partiels — Offre Phare</span>
+              <h3 id="service-pack-title" class="service-title">
+                Pack Révision Module Complet (3 à 4 chapitres)
+              </h3>
+              <p class="service-desc">
+                Pour <strong>chaque chapitre du module</strong> (3 à 4 chapitres),
+                vous recevez un ensemble complet prêt à réviser dès réception :
+              </p>
+              <ul class="service-bullets">
+                <li><strong>1 résumé de cours structuré et esthétique (PDF)</strong> avec notions clés et définitions claires.</li>
+                <li><strong>1 carte mentale visuelle</strong> pour mémoriser l'architecture du chapitre d'un coup d'œil.</li>
+                <li><strong>1 résumé audio clair (MP3)</strong> pour réviser dans les transports ou en marchant.</li>
+                <li>Soit <strong>9 à 12 supports complets par module</strong> préparés sur mesure à partir de vos cours.</li>
+              </ul>
+            </div>
+
+            <div class="featured-pricing-box">
+              <div class="price-display">
+                <span class="price-amount tabular-nums">100 DH</span>
+                <span class="price-unit">/ module</span>
+              </div>
+              <div class="semester-note">
+                Forfait Semestre : <span class="tabular-nums">600 DH</span> les 7 modules
+              </div>
+              <div class="delivery-meta">
+                Délai de livraison : 12 h à 48 h
+                <span class="delivery-sub">Selon le volume du module</span>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 4px;">
+                <button
+                  type="button"
+                  class="btn btn-primary btn-full select-service-cta"
+                  data-service="pack-module"
+                >
+                  Commander un Pack Module (100 DH)
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-full select-service-cta"
+                  data-service="forfait-semestre"
+                >
+                  Choisir le Forfait Semestre (600 DH)
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cartes 2, 3, 4 -->
+          <div class="services-grid">
+            <!-- Carte 2 -->
+            <article class="service-card" aria-labelledby="service-pres-title">
+              <div class="service-card-top">
+                <span class="service-kicker">Exposé &amp; soutenance</span>
+                <h3 id="service-pres-title" class="service-title">
+                  Présentation / Exposé sur mesure
+                </h3>
+                <p class="service-desc">
+                  Conception de <strong>10 à 20 slides</strong> maximum : structuration
+                  logique de votre sujet, hiérarchie visuelle claire et mise en page
+                  sobre prête à projeter.
+                </p>
+              </div>
+              <div class="service-card-footer">
+                <div>
+                  <div class="price-display">
+                    <span class="price-amount tabular-nums">50 DH</span>
+                    <span class="price-unit">base 10 slides</span>
+                  </div>
+                  <div class="delivery-sub" style="margin-top: 4px;">
+                    + 5 DH par slide supplémentaire (jusqu'à 20 slides)
+                  </div>
+                </div>
+                <div class="delivery-meta">
+                  Délai de livraison : 12 h à 24 h
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-navy btn-full select-service-cta"
+                  data-service="presentation"
+                >
+                  Commander une présentation
+                </button>
+              </div>
+            </article>
+
+            <!-- Carte 3 -->
+            <article class="service-card" aria-labelledby="service-mindmap-title">
+              <div class="service-card-top">
+                <span class="service-kicker">À l'unité · 1 chapitre</span>
+                <h3 id="service-mindmap-title" class="service-title">
+                  Carte Mentale (1 Chapitre)
+                </h3>
+                <p class="service-desc">
+                  Synthèse visuelle d'un chapitre précis en <strong>PDF haute définition</strong>,
+                  idéale pour relier les concepts essentiels et réviser efficacement avant l'examen.
+                </p>
+              </div>
+              <div class="service-card-footer">
+                <div class="price-display">
+                  <span class="price-amount tabular-nums">30 DH</span>
+                  <span class="price-unit">/ chapitre</span>
+                </div>
+                <div class="delivery-meta">
+                  Délai de livraison : 12 h à 24 h
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-full select-service-cta"
+                  data-service="carte-mentale"
+                >
+                  Commander une carte mentale
+                </button>
+              </div>
+            </article>
+
+            <!-- Carte 4 -->
+            <article class="service-card" aria-labelledby="service-audio-title">
+              <div class="service-card-top">
+                <span class="service-kicker">À l'unité · 1 chapitre</span>
+                <h3 id="service-audio-title" class="service-title">
+                  Résumé Audio (1 Chapitre)
+                </h3>
+                <p class="service-desc">
+                  Synthèse vocale claire et posée d'un chapitre au format <strong>MP3</strong>
+                  pour mémoriser vos cours en écoutant partout, sans fatigue visuelle.
+                </p>
+              </div>
+              <div class="service-card-footer">
+                <div class="price-display">
+                  <span class="price-amount tabular-nums">20 DH</span>
+                  <span class="price-unit">/ chapitre</span>
+                </div>
+                <div class="delivery-meta">
+                  Délai de livraison : 12 h à 24 h
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-full select-service-cta"
+                  data-service="resume-audio"
+                >
+                  Commander un résumé audio
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Encart Comment ça marche & Délais -->
+          <div id="fonctionnement" class="how-it-works">
+            <div class="how-header">
+              <h3 class="how-title">Comment ça marche &amp; Délais</h3>
+              <div class="how-wa-direct">
+                WhatsApp direct :
+                <a
+                  href="https://wa.me/212770216781"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  +212 770 21 67 81
+                </a>
+              </div>
+            </div>
+
+            <div class="steps-grid">
+              <div>
+                <span class="step-num tabular-nums">01.</span>
+                <h4 class="step-title">Précisez vos chapitres (sans PDF requis)</h4>
+                <p class="step-desc">
+                  Inutile d'envoyer les PDF de vos cours : indiquez simplement votre module
+                  et vos chapitres (l'envoi de photos ou fichiers reste facultatif, uniquement
+                  si vous souhaitez résumer vos propres notes).
+                </p>
+              </div>
+
+              <div>
+                <span class="step-num tabular-nums">02.</span>
+                <h4 class="step-title">Découpage chapitre par chapitre</h4>
+                <p class="step-desc">
+                  Nous structurons et mettons en page chaque chapitre avec rigueur et clarté
+                  sous 12 h à 48 h (et sous 12 h à 24 h pour une présentation).
+                </p>
+              </div>
+
+              <div>
+                <span class="step-num tabular-nums">03.</span>
+                <h4 class="step-title">Réception &amp; paiement à la livraison</h4>
+                <p class="step-desc">
+                  Vous recevez vos fichiers directement sur WhatsApp ou par e-mail, prêts
+                  à réviser ou projeter, et vous réglez uniquement à la livraison.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION FORMULAIRE DE COMMANDE INTERACTIF
+           =================================================================== -->
+      <section id="commander" class="section section-alt">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Commander votre pack ou présentation</h2>
+            <p class="section-lead">
+              Estimez votre tarif en temps réel et envoyez votre demande directement sur
+              WhatsApp en un clic. Aucun paiement par carte n'est demandé sur le site.
+            </p>
+          </div>
+
+          <div class="order-layout">
+            <!-- Formulaire -->
+            <form id="orderForm" class="order-form-card" novalidate>
+              <!-- Sélection du service -->
+              <div class="form-group">
+                <label for="serviceSelect" class="form-label">
+                  Type de prestation<span class="required-mark">*</span>
+                </label>
+                <select id="serviceSelect" name="serviceType" class="form-control">
+                  <option value="pack-module">Pack Révision Module Complet — 3 à 4 chapitres (100 DH / module)</option>
+                  <option value="forfait-semestre">Forfait Semestre — 7 Modules Complets (600 DH)</option>
+                  <option value="presentation">Présentation / Exposé sur mesure (50 DH base 10 slides + 5 DH/slide)</option>
+                  <option value="carte-mentale">Carte Mentale à l'unité — 1 chapitre (30 DH)</option>
+                  <option value="resume-audio">Résumé Audio à l'unité — 1 chapitre (20 DH)</option>
+                </select>
+
+                <div
+                  class="service-selector-grid"
+                  role="radiogroup"
+                  aria-label="Sélection rapide de prestation"
+                >
+                  <button
+                    type="button"
+                    class="service-choice-btn"
+                    role="radio"
+                    aria-checked="true"
+                    data-service-choice="pack-module"
+                  >
+                    <span class="service-choice-name">Pack Module Complet</span>
+                    <span class="service-choice-price tabular-nums">100 DH / module</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="service-choice-btn"
+                    role="radio"
+                    aria-checked="false"
+                    data-service-choice="forfait-semestre"
+                  >
+                    <span class="service-choice-name">Forfait Semestre (7 modules)</span>
+                    <span class="service-choice-price tabular-nums">600 DH</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="service-choice-btn"
+                    role="radio"
+                    aria-checked="false"
+                    data-service-choice="presentation"
+                  >
+                    <span class="service-choice-name">Présentation / Exposé</span>
+                    <span class="service-choice-price tabular-nums">50 DH (10 slides) + 5 DH/slide</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="service-choice-btn"
+                    role="radio"
+                    aria-checked="false"
+                    data-service-choice="carte-mentale"
+                  >
+                    <span class="service-choice-name">Carte Mentale (1 chapitre)</span>
+                    <span class="service-choice-price tabular-nums">30 DH / chapitre</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="service-choice-btn"
+                    role="radio"
+                    aria-checked="false"
+                    data-service-choice="resume-audio"
+                  >
+                    <span class="service-choice-name">Résumé Audio (1 chapitre)</span>
+                    <span class="service-choice-price tabular-nums">20 DH / chapitre</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Champs dynamiques : Pack Module Complet -->
+              <div id="dynamicPackModule" class="dynamic-panel">
+                <p class="dynamic-panel-title">Paramètres du Pack Module</p>
+                <div class="form-row-2">
+                  <div class="form-group" style="margin-bottom: 12px;">
+                    <label for="moduleCountInput" class="form-label">
+                      Nombre de modules (1 à 6)<span class="required-mark">*</span>
+                    </label>
+                    <div class="stepper">
+                      <button type="button" class="stepper-btn" id="moduleMinus" aria-label="Diminuer le nombre de modules">−</button>
+                      <input
+                        type="number"
+                        id="moduleCountInput"
+                        class="stepper-input tabular-nums"
+                        value="1"
+                        min="1"
+                        max="6"
+                      />
+                      <button type="button" class="stepper-btn" id="modulePlus" aria-label="Augmenter le nombre de modules">+</button>
+                    </div>
+                    <div id="moduleCountError" class="form-error">Veuillez choisir entre 1 et 6 modules.</div>
+                  </div>
+
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label for="moduleChaptersHint" class="form-label">
+                      Nombre de chapitres dans le module <span class="optional-mark">(facultatif)</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="moduleChaptersHint"
+                      class="form-control"
+                      placeholder="Ex. : 3 ou 4 chapitres"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Champs dynamiques : Présentation / Exposé -->
+              <div id="dynamicPresentation" class="dynamic-panel is-hidden">
+                <p class="dynamic-panel-title">Paramètres de la Présentation</p>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="slideCountInput" class="form-label">
+                    Nombre de slides souhaité (strictement de 10 à 20)<span class="required-mark">*</span>
+                  </label>
+                  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
+                    <div class="stepper">
+                      <button type="button" class="stepper-btn" id="slideMinus" aria-label="Diminuer le nombre de slides">−</button>
+                      <input
+                        type="number"
+                        id="slideCountInput"
+                        class="stepper-input tabular-nums"
+                        value="10"
+                        min="10"
+                        max="20"
+                      />
+                      <button type="button" class="stepper-btn" id="slidePlus" aria-label="Augmenter le nombre de slides">+</button>
+                    </div>
+                    <span class="form-help" style="margin-top: 0;">
+                      Base 10 slides (50 DH) + 5 DH par slide supplémentaire
+                    </span>
+                  </div>
+                  <div id="slideCountError" class="form-error">
+                    Minimum 10 slides, maximum 20 slides.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Champs dynamiques : Carte Mentale ou Résumé Audio -->
+              <div id="dynamicUnitChapters" class="dynamic-panel is-hidden">
+                <p class="dynamic-panel-title">Nombre de chapitres à traiter</p>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="unitChapterCountInput" class="form-label">
+                    Nombre de chapitres (1 à 10)<span class="required-mark">*</span>
+                  </label>
+                  <div class="stepper">
+                    <button type="button" class="stepper-btn" id="unitMinus" aria-label="Diminuer le nombre de chapitres">−</button>
+                    <input
+                      type="number"
+                      id="unitChapterCountInput"
+                      class="stepper-input tabular-nums"
+                      value="1"
+                      min="1"
+                      max="10"
+                    />
+                    <button type="button" class="stepper-btn" id="unitPlus" aria-label="Augmenter le nombre de chapitres">+</button>
+                  </div>
+                  <div id="unitChapterError" class="form-error">Veuillez indiquer entre 1 et 10 chapitres.</div>
+                </div>
+              </div>
+
+              <!-- Filière & Intitulé -->
+              <div class="form-group">
+                <label for="fieldModuleInput" class="form-label">
+                  Filière &amp; intitulé du ou des modules<span class="required-mark">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="fieldModuleInput"
+                  class="form-control"
+                  placeholder="Ex. : Licence Psychologie — Psychologie cognitive"
+                  required
+                />
+                <div id="fieldModuleError" class="form-error">
+                  Merci de préciser votre filière et l'intitulé du module.
+                </div>
+              </div>
+
+              <!-- Titres des chapitres ou sujet -->
+              <div class="form-group">
+                <label for="topicsInput" class="form-label">
+                  Titres des chapitres ou sujet précis de la présentation<span class="required-mark">*</span>
+                </label>
+                <textarea
+                  id="topicsInput"
+                  class="form-control"
+                  placeholder="Ex. : Chapitre 1 : La mémoire de travail ; Chapitre 2 : Les processus attentionnels..."
+                  required
+                ></textarea>
+                <div id="topicsError" class="form-error">
+                  Merci d'indiquer les titres des chapitres ou le sujet précis.
+                </div>
+              </div>
+
+              <!-- Date souhaitée -->
+              <div class="form-group">
+                <label for="deliveryDateInput" class="form-label">
+                  Date souhaitée de livraison<span class="required-mark">*</span>
+                </label>
+                <input
+                  type="date"
+                  id="deliveryDateInput"
+                  class="form-control"
+                  required
+                />
+                <div id="standardDelayHint" class="form-help">
+                  Délai standard pour cette prestation : <strong>12 h à 48 h</strong> (selon le volume du module).
+                </div>
+                <div id="deliveryDateError" class="form-error">
+                  Merci de sélectionner une date souhaitée de livraison.
+                </div>
+              </div>
+
+              <!-- Identité & WhatsApp -->
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="fullNameInput" class="form-label">
+                    Prénom &amp; Nom<span class="required-mark">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="fullNameInput"
+                    class="form-control"
+                    placeholder="Ex. : Salma Bennani"
+                    autocomplete="name"
+                    required
+                  />
+                  <div id="fullNameError" class="form-error">
+                    Merci d'indiquer votre prénom et nom.
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="whatsappInput" class="form-label">
+                    Numéro WhatsApp<span class="required-mark">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="whatsappInput"
+                    class="form-control"
+                    placeholder="Ex. : 06 12 34 56 78"
+                    autocomplete="tel"
+                    required
+                  />
+                  <div id="whatsappError" class="form-error">
+                    Merci de saisir un numéro WhatsApp valide (au moins 8 chiffres).
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-full">
+                Envoyer ma commande sur WhatsApp
+              </button>
+
+              <!-- Message de confirmation élégant -->
+              <div id="confirmationBox" class="confirmation-box" role="status" aria-live="polite">
+                <h4 class="confirmation-title">Votre récapitulatif de commande est prêt</h4>
+                <p class="confirmation-text">
+                  Votre message structuré pour <strong>Reviz</strong> a été préparé.
+                  Si la fenêtre WhatsApp ne s'est pas ouverte automatiquement, cliquez sur le
+                  bouton ci-dessous pour finaliser l'envoi.
+                </p>
+                <div class="confirmation-actions">
+                  <a
+                    id="directWhatsappLink"
+                    href="https://wa.me/212770216781"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-primary btn-sm"
+                  >
+                    Ouvrir WhatsApp maintenant
+                  </a>
+                  <button
+                    type="button"
+                    id="copySummaryBtn"
+                    class="btn btn-secondary btn-sm"
+                  >
+                    Copier le message
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <!-- Encart Résumé & Prix Estimé en temps réel -->
+            <aside class="summary-card" aria-label="Résumé et prix estimé en temps réel">
+              <h3 class="summary-heading">Résumé &amp; Prix estimé</h3>
+
+              <ul class="summary-list">
+                <li class="summary-row">
+                  <span class="summary-row-label">Prestation</span>
+                  <span id="summaryServiceName" class="summary-row-val">Pack Révision Module Complet</span>
+                </li>
+                <li class="summary-row">
+                  <span class="summary-row-label">Volume sélectionné</span>
+                  <span id="summaryVolume" class="summary-row-val tabular-nums">1 module (3 à 4 chapitres)</span>
+                </li>
+                <li class="summary-row">
+                  <span class="summary-row-label">Délai estimé</span>
+                  <span id="summaryDelay" class="summary-row-val">12 h à 48 h</span>
+                </li>
+              </ul>
+
+              <div id="summaryIncludes" class="summary-detail-box">
+                Inclus : 9 à 12 supports complets (pour chaque chapitre : 1 résumé PDF, 1 carte mentale PDF HD et 1 résumé audio MP3).
+              </div>
+
+              <div class="summary-total-row">
+                <span class="summary-total-label">Total estimé</span>
+                <span id="summaryTotalPrice" class="summary-total-price tabular-nums">100 DH</span>
+              </div>
+
+              <p class="summary-reassurance">
+                Aucun paiement en ligne ni acompte requis : le règlement se fait à la livraison
+                après réception de vos supports.
+              </p>
+
+              <button
+                type="button"
+                id="summarySubmitTrigger"
+                class="btn btn-navy btn-full"
+              >
+                Envoyer ma commande sur WhatsApp
+              </button>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION FAQ & CONTACT RAPIDE
+           =================================================================== -->
+      <section id="faq" class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Questions fréquentes &amp; Contact</h2>
+            <p class="section-lead">
+              Tout ce qu'il faut savoir sur le contenu des packs, l'envoi de vos cours
+              et le règlement.
+            </p>
+          </div>
+
+          <div class="faq-contact-grid">
+            <!-- Accordéon FAQ -->
+            <div class="faq-list">
+              <div class="faq-item is-open">
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="true"
+                  aria-controls="faq-panel-1"
+                >
+                  <span>Que contient exactement un Pack Module à 100 DH ?</span>
+                  <span class="faq-icon" aria-hidden="true">−</span>
+                </button>
+                <div id="faq-panel-1" class="faq-panel">
+                  <p>
+                    Pour un module complet (comprenant généralement 3 à 4 chapitres),
+                    vous recevez pour <strong>chaque chapitre</strong> : un résumé de cours
+                    structuré et esthétique au format <strong>PDF</strong>, une <strong>carte mentale</strong>
+                    visuelle haute définition, ainsi qu'un <strong>résumé audio clair au format MP3</strong>.
+                    Cela représente entre 9 et 12 supports prêts à réviser pour l'ensemble du module.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-2"
+                >
+                  <span>Comment se passe le règlement ?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div id="faq-panel-2" class="faq-panel">
+                  <p>
+                    Aucun paiement par carte ni acompte n'est demandé sur le site.
+                    Le <strong>paiement se fait entièrement à la livraison</strong> de vos
+                    supports, en <strong>espèces à la faculté</strong>, par <strong>virement bancaire</strong>
+                    ou par <strong>transfert d'agence</strong>, selon ce que nous convenons ensemble sur WhatsApp.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-3"
+                >
+                  <span>Dois-je obligatoirement envoyer les PDF de mes cours ?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div id="faq-panel-3" class="faq-panel">
+                  <p>
+                    Non, il est <strong>inutile d'envoyer les PDF de vos cours</strong> :
+                    précisez simplement votre filière, le module et les chapitres souhaités.
+                    L'envoi de fichiers (PDF, Word ou photos nettes) n'est nécessaire que si
+                    vous souhaitez résumer vos <strong>propres notes personnelles</strong>.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  aria-expanded="false"
+                  aria-controls="faq-panel-4"
+                >
+                  <span>Puis-je demander un ajustement après réception ?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div id="faq-panel-4" class="faq-panel">
+                  <p>
+                    Oui, tout à fait. Une retouche de clarté, de mise en page ou l'ajout
+                    d'un point précis du cours mentionné par votre enseignant est incluse
+                    sans frais supplémentaires après réception, sur simple message WhatsApp.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Carte Contact rapide -->
+            <aside class="contact-card" aria-label="Contact rapide Reviz">
+              <h3 class="contact-card-title">Contact rapide</h3>
+              <p class="contact-card-desc">
+                Une question sur un module spécifique, un délai urgent ou un exposé à préparer ?
+                Écrivez-nous directement sur WhatsApp.
+              </p>
+
+              <ul class="contact-info-list">
+                <li class="contact-info-item">
+                  <span class="contact-info-label">WhatsApp &amp; Commandes</span>
+                  <a
+                    href="https://wa.me/212770216781"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-info-value tabular-nums"
+                  >
+                    +212 770 21 67 81
+                  </a>
+                </li>
+                <li class="contact-info-item">
+                  <span class="contact-info-label">Formats de livraison</span>
+                  <span class="contact-info-value">PDF haute qualité &amp; Audio MP3</span>
+                </li>
+                <li class="contact-info-item">
+                  <span class="contact-info-label">Délais habituels</span>
+                  <span class="contact-info-value">12 h à 24 h (Exposé) · 12 h à 48 h (Révisions)</span>
+                </li>
+              </ul>
+
+              <a
+                href="https://wa.me/212770216781?text=Bonjour%20Reviz%2C%20j%27aimerais%20avoir%20des%20renseignements%20sur%20vos%20packs%20de%20r%C3%A9vision."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-full"
+              >
+                Discuter sur WhatsApp
+              </a>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         PIED DE PAGE
+         ===================================================================== -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a href="#top" class="brand-wordmark" aria-label="Accueil Reviz">
+          <span class="brand-logo-frame" style="width: 108px; height: 52px;">
+            <img
+              src="https://i.postimg.cc/j2z0MQwg/Gemini-Generated-Image-np66x2np66x2np66.jpg"
+              alt="Reviz"
+              class="brand-logo-img"
+              referrerpolicy="no-referrer"
+              onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='/assets/aistudio/Gemini_Generated_Image_np66x2np66x2np66_025f3888.jpeg';}else{this.style.display='none';document.getElementById('footerLogoFallback').style.display='inline-block';}"
+            />
+          </span>
+          <span id="footerLogoFallback" class="brand-wordmark-text" style="display: none; font-size: 1.35rem;">Reviz<span class="brand-dot">.</span></span>
+        </a>
+
+        <div class="footer-links">
+          <a href="#services">Services &amp; Tarifs</a>
+          <a href="#fonctionnement">Fonctionnement</a>
+          <a href="#commander">Commander</a>
+          <a href="#faq">FAQ &amp; Contact</a>
+          <a href="https://wa.me/212770216781" target="_blank" rel="noopener noreferrer">+212 770 21 67 81</a>
+        </div>
+
+        <p class="footer-copy">&copy; 2026 Reviz — Accompagnement académique sur mesure</p>
+      </div>
+    </footer>
+
+    <!-- =====================================================================
+         LOGIQUE INTERACTIVE (100 % AUTONOME, SANS SERVEUR)
+         ===================================================================== -->
+    <script>
+      // =========================================================================
+      // CONFIGURATION WHATSAPP & TARIFS REVIZ
+      // Pour changer le numéro WhatsApp, modifiez simplement WHATSAPP_NUMBER
+      // ci-dessous (format international sans le signe "+", ex: "212770216781").
+      // =========================================================================
+      const WHATSAPP_NUMBER = "212770216781";
+
+      const SERVICES_CONFIG = {
+        "pack-module": {
+          label: "Pack Révision Module Complet (3 à 4 chapitres)",
+          shortLabel: "Pack Révision Module Complet",
+          unitPrice: 100,
+          delay: "12 h à 48 h",
+          delayNote: "12 h à 48 h (selon le volume du module)",
+        },
+        "forfait-semestre": {
+          label: "Forfait Semestre — 7 Modules Complets",
+          shortLabel: "Forfait Semestre (7 Modules)",
+          fixedPrice: 600,
+          delay: "12 h à 48 h par module (livraison progressive)",
+          delayNote: "12 h à 48 h par module (livraison progressive)",
+        },
+        "presentation": {
+          label: "Présentation / Exposé sur mesure",
+          shortLabel: "Présentation / Exposé",
+          basePrice: 50,
+          baseSlides: 10,
+          extraSlidePrice: 5,
+          minSlides: 10,
+          maxSlides: 20,
+          delay: "12 h à 24 h",
+          delayNote: "12 h à 24 h",
+        },
+        "carte-mentale": {
+          label: "Carte Mentale à l'unité (1 chapitre)",
+          shortLabel: "Carte Mentale (PDF HD)",
+          unitPrice: 30,
+          delay: "12 h à 24 h",
+          delayNote: "12 h à 24 h",
+        },
+        "resume-audio": {
+          label: "Résumé Audio à l'unité (1 chapitre)",
+          shortLabel: "Résumé Audio (MP3)",
+          unitPrice: 20,
+          delay: "12 h à 24 h",
+          delayNote: "12 h à 24 h",
+        },
+      };
+
+      (function initRevizApp() {
+        // Éléments DOM principaux
+        const mobileToggle = document.getElementById("mobileMenuToggle");
+        const mobileDrawer = document.getElementById("mobileDrawer");
+
+        const serviceSelect = document.getElementById("serviceSelect");
+        const choiceButtons = document.querySelectorAll("[data-service-choice]");
+        const cardCtaButtons = document.querySelectorAll(".select-service-cta");
+
+        const panelPackModule = document.getElementById("dynamicPackModule");
+        const panelPresentation = document.getElementById("dynamicPresentation");
+        const panelUnitChapters = document.getElementById("dynamicUnitChapters");
+
+        const moduleCountInput = document.getElementById("moduleCountInput");
+        const moduleMinus = document.getElementById("moduleMinus");
+        const modulePlus = document.getElementById("modulePlus");
+        const moduleCountError = document.getElementById("moduleCountError");
+        const moduleChaptersHint = document.getElementById("moduleChaptersHint");
+
+        const slideCountInput = document.getElementById("slideCountInput");
+        const slideMinus = document.getElementById("slideMinus");
+        const slidePlus = document.getElementById("slidePlus");
+        const slideCountError = document.getElementById("slideCountError");
+
+        const unitChapterCountInput = document.getElementById("unitChapterCountInput");
+        const unitMinus = document.getElementById("unitMinus");
+        const unitPlus = document.getElementById("unitPlus");
+        const unitChapterError = document.getElementById("unitChapterError");
+
+        const fieldModuleInput = document.getElementById("fieldModuleInput");
+        const fieldModuleError = document.getElementById("fieldModuleError");
+        const topicsInput = document.getElementById("topicsInput");
+        const topicsError = document.getElementById("topicsError");
+        const deliveryDateInput = document.getElementById("deliveryDateInput");
+        const deliveryDateError = document.getElementById("deliveryDateError");
+        const standardDelayHint = document.getElementById("standardDelayHint");
+        const fullNameInput = document.getElementById("fullNameInput");
+        const fullNameError = document.getElementById("fullNameError");
+        const whatsappInput = document.getElementById("whatsappInput");
+        const whatsappError = document.getElementById("whatsappError");
+
+        const summaryServiceName = document.getElementById("summaryServiceName");
+        const summaryVolume = document.getElementById("summaryVolume");
+        const summaryDelay = document.getElementById("summaryDelay");
+        const summaryIncludes = document.getElementById("summaryIncludes");
+        const summaryTotalPrice = document.getElementById("summaryTotalPrice");
+
+        const orderForm = document.getElementById("orderForm");
+        const summarySubmitTrigger = document.getElementById("summarySubmitTrigger");
+        const confirmationBox = document.getElementById("confirmationBox");
+        const directWhatsappLink = document.getElementById("directWhatsappLink");
+        const copySummaryBtn = document.getElementById("copySummaryBtn");
+
+        let lastGeneratedMessage = "";
+
+        // Date minimum = aujourd'hui
+        const todayIso = new Date().toISOString().split("T")[0];
+        deliveryDateInput.setAttribute("min", todayIso);
+
+        // ---------------------------------------------------------------------
+        // Menu mobile
+        // ---------------------------------------------------------------------
+        mobileToggle.addEventListener("click", () => {
+          const isOpen = mobileDrawer.classList.toggle("is-open");
+          mobileToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        mobileDrawer.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            mobileDrawer.classList.remove("is-open");
+            mobileToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+
+        // ---------------------------------------------------------------------
+        // FAQ Accordéon
+        // ---------------------------------------------------------------------
+        document.querySelectorAll(".faq-trigger").forEach((trigger) => {
+          trigger.addEventListener("click", () => {
+            const item = trigger.closest(".faq-item");
+            const icon = trigger.querySelector(".faq-icon");
+            const willOpen = !item.classList.contains("is-open");
+
+            item.classList.toggle("is-open", willOpen);
+            trigger.setAttribute("aria-expanded", String(willOpen));
+            if (icon) {
+              icon.textContent = willOpen ? "−" : "+";
+            }
+          });
+        });
+
+        // ---------------------------------------------------------------------
+        // Helpers validation & calcul
+        // ---------------------------------------------------------------------
+        function setFieldError(inputEl, errorEl, hasError) {
+          if (hasError) {
+            inputEl.classList.add("is-invalid");
+            errorEl.classList.add("is-visible");
+          } else {
+            inputEl.classList.remove("is-invalid");
+            errorEl.classList.remove("is-visible");
+          }
+        }
+
+        function getSlideState() {
+          const raw = Number(slideCountInput.value);
+          const isValid = Number.isInteger(raw) && raw >= 10 && raw <= 20;
+          const clamped = Number.isFinite(raw) ? Math.min(20, Math.max(10, Math.round(raw))) : 10;
+          return { raw, isValid, clamped };
+        }
+
+        function getModuleState() {
+          const raw = Number(moduleCountInput.value);
+          const isValid = Number.isInteger(raw) && raw >= 1 && raw <= 6;
+          const clamped = Number.isFinite(raw) ? Math.min(6, Math.max(1, Math.round(raw))) : 1;
+          return { raw, isValid, clamped };
+        }
+
+        function getUnitChapterState() {
+          const raw = Number(unitChapterCountInput.value);
+          const isValid = Number.isInteger(raw) && raw >= 1 && raw <= 10;
+          const clamped = Number.isFinite(raw) ? Math.min(10, Math.max(1, Math.round(raw))) : 1;
+          return { raw, isValid, clamped };
+        }
+
+        function updateStepperButtons() {
+          const modVal = Number(moduleCountInput.value) || 1;
+          moduleMinus.disabled = modVal <= 1;
+          modulePlus.disabled = modVal >= 6;
+
+          const slideVal = Number(slideCountInput.value) || 10;
+          slideMinus.disabled = slideVal <= 10;
+          slidePlus.disabled = slideVal >= 20;
+
+          const unitVal = Number(unitChapterCountInput.value) || 1;
+          unitMinus.disabled = unitVal <= 1;
+          unitPlus.disabled = unitVal >= 10;
+        }
+
+        function updateDynamicPanels(serviceKey) {
+          panelPackModule.classList.toggle("is-hidden", serviceKey !== "pack-module");
+          panelPresentation.classList.toggle("is-hidden", serviceKey !== "presentation");
+          panelUnitChapters.classList.toggle(
+            "is-hidden",
+            serviceKey !== "carte-mentale" && serviceKey !== "resume-audio"
+          );
+
+          choiceButtons.forEach((btn) => {
+            btn.setAttribute("aria-checked", String(btn.dataset.serviceChoice === serviceKey));
+          });
+        }
+
+        function computeOrderSummary() {
+          const serviceKey = serviceSelect.value;
+          const cfg = SERVICES_CONFIG[serviceKey];
+          let volumeText = "";
+          let includesText = "";
+          let totalPrice = 0;
+
+          if (serviceKey === "pack-module") {
+            const { clamped, isValid } = getModuleState();
+            setFieldError(moduleCountInput, moduleCountError, !isValid && moduleCountInput.value !== "");
+            totalPrice = clamped * cfg.unitPrice;
+            const plural = clamped > 1 ? "modules" : "module";
+            const chapHint = moduleChaptersHint.value.trim();
+            const chapDisplay = chapHint ? chapHint : "3 à 4 chapitres / module";
+            volumeText = `${clamped} ${plural} (${chapDisplay})`;
+            includesText = `Inclus : ${clamped * 9} à ${clamped * 12} supports complets — pour chaque chapitre : 1 résumé structuré (PDF), 1 carte mentale visuelle et 1 résumé audio (MP3).`;
+          } else if (serviceKey === "forfait-semestre") {
+            totalPrice = cfg.fixedPrice;
+            volumeText = "7 modules complets";
+            includesText = "Inclus : l'accompagnement complet sur 7 modules (résumé PDF + carte mentale + audio MP3 pour chaque chapitre de chaque module).";
+          } else if (serviceKey === "presentation") {
+            const { clamped, isValid } = getSlideState();
+            setFieldError(slideCountInput, slideCountError, !isValid);
+            const extraSlides = Math.max(0, clamped - cfg.baseSlides);
+            totalPrice = cfg.basePrice + extraSlides * cfg.extraSlidePrice;
+            volumeText = `${clamped} slides`;
+            includesText =
+              extraSlides === 0
+                ? "Inclus : 10 slides structurées sur mesure (base 50 DH), prêtes à projeter."
+                : `Inclus : 10 slides de base (50 DH) + ${extraSlides} slide${extraSlides > 1 ? "s" : ""} supplémentaire${extraSlides > 1 ? "s" : ""} (+${extraSlides * cfg.extraSlidePrice} DH).`;
+          } else if (serviceKey === "carte-mentale") {
+            const { clamped, isValid } = getUnitChapterState();
+            setFieldError(unitChapterCountInput, unitChapterError, !isValid && unitChapterCountInput.value !== "");
+            totalPrice = clamped * cfg.unitPrice;
+            volumeText = `${clamped} chapitre${clamped > 1 ? "s" : ""}`;
+            includesText = `Inclus : ${clamped} carte${clamped > 1 ? "s" : ""} mentale${clamped > 1 ? "s" : ""} visuelle${clamped > 1 ? "s" : ""} en PDF haute définition.`;
+          } else if (serviceKey === "resume-audio") {
+            const { clamped, isValid } = getUnitChapterState();
+            setFieldError(unitChapterCountInput, unitChapterError, !isValid && unitChapterCountInput.value !== "");
+            totalPrice = clamped * cfg.unitPrice;
+            volumeText = `${clamped} chapitre${clamped > 1 ? "s" : ""}`;
+            includesText = `Inclus : ${clamped} synthèse${clamped > 1 ? "s" : ""} vocale${clamped > 1 ? "s" : ""} claire${clamped > 1 ? "s" : ""} au format MP3.`;
+          }
+
+          summaryServiceName.textContent = cfg.shortLabel;
+          summaryVolume.textContent = volumeText;
+          summaryDelay.textContent = cfg.delay;
+          summaryIncludes.textContent = includesText;
+          summaryTotalPrice.textContent = `${totalPrice} DH`;
+          standardDelayHint.innerHTML = `Délai standard pour cette prestation : <strong>${cfg.delayNote}</strong>.`;
+
+          updateStepperButtons();
+
+          return {
+            serviceKey,
+            serviceLabel: cfg.label,
+            volumeText,
+            delay: cfg.delay,
+            totalPrice,
+          };
+        }
+
+        function setSelectedService(serviceKey) {
+          if (!SERVICES_CONFIG[serviceKey]) return;
+          serviceSelect.value = serviceKey;
+          updateDynamicPanels(serviceKey);
+          computeOrderSummary();
+        }
+
+        // Écouteurs sélection de service
+        serviceSelect.addEventListener("change", (e) => {
+          setSelectedService(e.target.value);
+        });
+
+        choiceButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            setSelectedService(btn.dataset.serviceChoice);
+          });
+        });
+
+        // Boutons sur les cartes de tarifs
+        cardCtaButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const targetService = btn.dataset.service;
+            setSelectedService(targetService);
+            const commanderSection = document.getElementById("commander");
+            if (commanderSection) {
+              commanderSection.scrollIntoView({ behavior: "smooth" });
+            }
+          });
+        });
+
+        // Steppers & inputs dynamiques
+        moduleMinus.addEventListener("click", () => {
+          const val = Math.max(1, (Number(moduleCountInput.value) || 1) - 1);
+          moduleCountInput.value = String(val);
+          computeOrderSummary();
+        });
+
+        modulePlus.addEventListener("click", () => {
+          const val = Math.min(6, (Number(moduleCountInput.value) || 1) + 1);
+          moduleCountInput.value = String(val);
+          computeOrderSummary();
+        });
+
+        moduleCountInput.addEventListener("input", computeOrderSummary);
+        moduleChaptersHint.addEventListener("input", computeOrderSummary);
+
+        slideMinus.addEventListener("click", () => {
+          const current = getSlideState().clamped;
+          slideCountInput.value = String(Math.max(10, current - 1));
+          computeOrderSummary();
+        });
+
+        slidePlus.addEventListener("click", () => {
+          const current = getSlideState().clamped;
+          slideCountInput.value = String(Math.min(20, current + 1));
+          computeOrderSummary();
+        });
+
+        slideCountInput.addEventListener("input", computeOrderSummary);
+        slideCountInput.addEventListener("blur", () => {
+          const { raw, isValid } = getSlideState();
+          if (!isValid && slideCountInput.value !== "") {
+            setFieldError(slideCountInput, slideCountError, true);
+          } else if (slideCountInput.value === "") {
+            slideCountInput.value = "10";
+            computeOrderSummary();
+          } else {
+            slideCountInput.value = String(raw);
+            computeOrderSummary();
+          }
+        });
+
+        unitMinus.addEventListener("click", () => {
+          const val = Math.max(1, (Number(unitChapterCountInput.value) || 1) - 1);
+          unitChapterCountInput.value = String(val);
+          computeOrderSummary();
+        });
+
+        unitPlus.addEventListener("click", () => {
+          const val = Math.min(10, (Number(unitChapterCountInput.value) || 1) + 1);
+          unitChapterCountInput.value = String(val);
+          computeOrderSummary();
+        });
+
+        unitChapterCountInput.addEventListener("input", computeOrderSummary);
+
+        // Nettoyage des erreurs à la saisie
+        fieldModuleInput.addEventListener("input", () => {
+          if (fieldModuleInput.value.trim().length >= 3) {
+            setFieldError(fieldModuleInput, fieldModuleError, false);
+          }
+        });
+
+        topicsInput.addEventListener("input", () => {
+          if (topicsInput.value.trim().length >= 3) {
+            setFieldError(topicsInput, topicsError, false);
+          }
+        });
+
+        deliveryDateInput.addEventListener("change", () => {
+          if (deliveryDateInput.value) {
+            setFieldError(deliveryDateInput, deliveryDateError, false);
+          }
+        });
+
+        fullNameInput.addEventListener("input", () => {
+          if (fullNameInput.value.trim().length >= 2) {
+            setFieldError(fullNameInput, fullNameError, false);
+          }
+        });
+
+        whatsappInput.addEventListener("input", () => {
+          const digits = whatsappInput.value.replace(/\D/g, "");
+          if (digits.length >= 8) {
+            setFieldError(whatsappInput, whatsappError, false);
+          }
+        });
+
+        // ---------------------------------------------------------------------
+        // Validation complète et génération du message WhatsApp
+        // ---------------------------------------------------------------------
+        function formatDateFr(isoDate) {
+          if (!isoDate) return "";
+          const parts = isoDate.split("-");
+          if (parts.length !== 3) return isoDate;
+          return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+
+        function validateAndSubmit() {
+          const summary = computeOrderSummary();
+          let firstInvalidEl = null;
+
+          // Validation dynamique selon la prestation
+          if (summary.serviceKey === "presentation") {
+            const { isValid } = getSlideState();
+            setFieldError(slideCountInput, slideCountError, !isValid);
+            if (!isValid && !firstInvalidEl) firstInvalidEl = slideCountInput;
+          } else if (summary.serviceKey === "pack-module") {
+            const { isValid } = getModuleState();
+            setFieldError(moduleCountInput, moduleCountError, !isValid);
+            if (!isValid && !firstInvalidEl) firstInvalidEl = moduleCountInput;
+          } else if (summary.serviceKey === "carte-mentale" || summary.serviceKey === "resume-audio") {
+            const { isValid } = getUnitChapterState();
+            setFieldError(unitChapterCountInput, unitChapterError, !isValid);
+            if (!isValid && !firstInvalidEl) firstInvalidEl = unitChapterCountInput;
+          }
+
+          // Validation champs obligatoires
+          const fieldModuleVal = fieldModuleInput.value.trim();
+          const fieldModuleInvalid = fieldModuleVal.length < 3;
+          setFieldError(fieldModuleInput, fieldModuleError, fieldModuleInvalid);
+          if (fieldModuleInvalid && !firstInvalidEl) firstInvalidEl = fieldModuleInput;
+
+          const topicsVal = topicsInput.value.trim();
+          const topicsInvalid = topicsVal.length < 3;
+          setFieldError(topicsInput, topicsError, topicsInvalid);
+          if (topicsInvalid && !firstInvalidEl) firstInvalidEl = topicsInput;
+
+          const dateVal = deliveryDateInput.value;
+          const dateInvalid = !dateVal;
+          setFieldError(deliveryDateInput, deliveryDateError, dateInvalid);
+          if (dateInvalid && !firstInvalidEl) firstInvalidEl = deliveryDateInput;
+
+          const fullNameVal = fullNameInput.value.trim();
+          const fullNameInvalid = fullNameVal.length < 2;
+          setFieldError(fullNameInput, fullNameError, fullNameInvalid);
+          if (fullNameInvalid && !firstInvalidEl) firstInvalidEl = fullNameInput;
+
+          const whatsappVal = whatsappInput.value.trim();
+          const whatsappDigits = whatsappVal.replace(/\D/g, "");
+          const whatsappInvalid = whatsappDigits.length < 8;
+          setFieldError(whatsappInput, whatsappError, whatsappInvalid);
+          if (whatsappInvalid && !firstInvalidEl) firstInvalidEl = whatsappInput;
+
+          if (firstInvalidEl) {
+            firstInvalidEl.focus();
+            firstInvalidEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+
+          // Construction du message WhatsApp propre et structuré
+          const lines = [
+            "Bonjour Reviz, je souhaite passer une commande :",
+            "",
+            `• Prestation : ${summary.serviceLabel}`,
+            `• Détail / Volume : ${summary.volumeText}`,
+            `• Filière & Module(s) : ${fieldModuleVal}`,
+            `• Chapitres / Sujet : ${topicsVal}`,
+            `• Date souhaitée : ${formatDateFr(dateVal)} (délai standard : ${summary.delay})`,
+            `• Tarif estimé : ${summary.totalPrice} DH`,
+            "",
+            `• Nom & Prénom : ${fullNameVal}`,
+            `• Mon WhatsApp : ${whatsappVal}`,
+            "",
+            "Paiement à la livraison. Merci de me confirmer la prise en charge sur WhatsApp.",
+          ];
+
+          lastGeneratedMessage = lines.join("\n");
+          const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lastGeneratedMessage)}`;
+
+          directWhatsappLink.setAttribute("href", waUrl);
+          confirmationBox.classList.add("is-visible");
+
+          // Ouverture dans un nouvel onglet
+          window.open(waUrl, "_blank", "noopener,noreferrer");
+        }
+
+        orderForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          validateAndSubmit();
+        });
+
+        summarySubmitTrigger.addEventListener("click", () => {
+          validateAndSubmit();
+        });
+
+        copySummaryBtn.addEventListener("click", async () => {
+          if (!lastGeneratedMessage) return;
+          try {
+            await navigator.clipboard.writeText(lastGeneratedMessage);
+            copySummaryBtn.textContent = "Message copié";
+            setTimeout(() => {
+              copySummaryBtn.textContent = "Copier le message";
+            }, 2200);
+          } catch {
+            copySummaryBtn.textContent = "Copie impossible ici";
+          }
+        });
+
+        // Initialisation au chargement
+        setSelectedService("pack-module");
+      })();
+    </script>
+  </body>
+</html>
